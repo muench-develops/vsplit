@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+bin/
+obj/
+__pycache__/
+.venv/
+target/
+.env
+*.log
+megalinter-reports/
+graphify-out/
+models/
+*.onnx
+.claude/
+CLAUDE.local.md

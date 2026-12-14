@@ -1,0 +1,80 @@
+/* vsplit design tokens. Source of truth for colors; checked by tools/ui/contrast.test.mjs. */
+:root {
+  --bg: #0F0F23;
+  --surface: #1B1B30;
+  --surface-raised: #27273B;
+  --border: #2E2E48;
+  --control-border: #6B6B8A;
+  --fg: #F8FAFC;
+  --fg-muted: #94A3B8;
+  --primary: #3730A3;
+  --on-primary: #FFFFFF;
+  --accent: #F97316;
+  --on-accent: #0F172A;
+  --danger: #EF4444;
+  --on-danger: #000000;
+  --danger-text: #F87171;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --focus: #A5B4FC;
+  --stem-vocals: #F472B6;
+  --stem-instrumental: #818CF8;
+  --stem-drums: #FCD34D;
+  --stem-bass: #34D399;
+  --stem-other: #60A5FA;
+  --stem-residual: #94A3B8;
+
+  --font-sans: "Inter Variable", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 40%);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"] {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-raised: #F1F5F9;
+  --border: #E2E8F0;
+  --control-border: #7C8799;
+  --fg: #0F172A;
+  --fg-muted: #475569;
+  --primary: #3730A3;
+  --on-primary: #FFFFFF;
+  --accent: #C2410C;
+  --on-accent: #FFFFFF;
+  --danger: #B91C1C;
+  --on-danger: #FFFFFF;
+  --danger-text: #B91C1C;
+  --success: #15803D;
+  --warning: #A16207;
+  --focus: #4338CA;
+  --stem-vocals: #BE185D;
+  --stem-instrumental: #4F46E5;
+  --stem-drums: #A16207;
+  --stem-bass: #047857;
+  --stem-other: #1D4ED8;
+  --stem-residual: #64748B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

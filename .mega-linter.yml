@@ -1,0 +1,9 @@
+# MegaLinter config. Docs: https://megalinter.io/latest/configuration/
+APPLY_FIXES: none
+VALIDATE_ALL_CODEBASE: true
+SHOW_ELAPSED_TIME: true
+FILEIO_REPORTER: false
+# Trivy and editorconfig-checker run as their own CI jobs
+DISABLE_LINTERS:
+  - REPOSITORY_TRIVY
+  - EDITORCONFIG_EDITORCONFIG_CHECKER

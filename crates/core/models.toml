@@ -1,0 +1,105 @@
+# Model registry, see docs/models.md and ADR-0005. Licenses must match docs/models.md.
+default = "spleeter-2stems"
+# Becomes the default once installed; it is never downloaded implicitly (ADR-0021).
+preferred = "htdemucs"
+
+[[models]]
+id = "spleeter-2stems"
+name = "Spleeter 2-Stems (Deezer)"
+stems = ["vocals", "instrumental"]
+sample_rate = 44100
+# Spleeter's public 2-stems config keeps the lowest 1024 of 2049 bins: 1024 * 44100 / 4096 Hz.
+bandwidth_hz = 11025
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2"
+# Matches checksum.txt of the sherpa-onnx release; verified by a real download.
+sha256 = "d54561979bd2e08a51e7dbd99ac36bb47564e089eefd403636dbca93e811bba2"
+license = "MIT"
+commercial_use = false
+license_note = "Repo is MIT; Deezer has not explicitly clarified the license of the weights (deezer/spleeter#957). ONNX export by sherpa-onnx (Apache-2.0)."
+strengths = "Small (about 2x19 MB fp16) and fast; the authors report 4-stem separation 100x faster than real time on a GPU."
+weaknesses = "Separates only up to 11025 Hz (2-stems config); 2019 mask model, lower SDR on MUSDB18 than newer models such as HT-Demucs (Demucs README table)."
+sources = [
+  "https://github.com/deezer/spleeter",
+  "https://joss.theoj.org/papers/10.21105/joss.02154",
+  "https://github.com/facebookresearch/demucs",
+]
+# Not measured yet; the quality harness fills these in.
+realtime_factor = "unknown"
+memory_mb = "unknown"
+vram_mb = "unknown"
+# Frame length/step from Spleeter's public 2-stems config (deezer/spleeter, MIT).
+stft = { n_fft = 4096, hop = 1024 }
+
+[[models]]
+id = "umx-hq"
+name = "Open-Unmix UMX-HQ (sigsep)"
+stems = ["vocals", "drums", "bass", "other"]
+sample_rate = 44100
+# umxhq_spec in open-unmix-pytorch crops its input at 16 kHz (bandwidth_to_max_bin).
+bandwidth_hz = 16000
+# No url: there is no trusted ONNX download. tools/export/umx_hq.py exports the MIT weights
+# from Zenodo 3370489; `vsplit models import umx-hq <file>` checks this checksum (ADR-0019).
+sha256 = "2bb86a81d5f378c1048f5ad4178bd012e636d82fd3d68c635b4ec14e005bc027"
+license = "MIT"
+commercial_use = true
+license_note = "Code and pretrained weights MIT (sigsep/open-unmix-pytorch, Zenodo record 3370489). ONNX export by vsplit's tools/export."
+strengths = "Four stems (vocals, drums, bass, other) with code and weights under MIT; trained on MUSDB18-HQ, the uncompressed version of MUSDB18."
+weaknesses = "2019 LSTM mask model, lower SDR on MUSDB18 than HT-Demucs (Demucs README table); separates up to 16 kHz; needs a one-time local export with Python (tools/export)."
+sources = [
+  "https://github.com/sigsep/open-unmix-pytorch",
+  "https://zenodo.org/records/3370489",
+  "https://joss.theoj.org/papers/10.21105/joss.01667",
+  "https://github.com/facebookresearch/demucs",
+]
+realtime_factor = "unknown"
+memory_mb = "unknown"
+vram_mb = "unknown"
+# Frame length/step of umxhq_spec (open-unmix-pytorch, MIT).
+stft = { n_fft = 4096, hop = 1024 }
+
+[[models]]
+id = "htdemucs"
+name = "HT-Demucs v4 (Meta, htdemucs)"
+stems = ["drums", "bass", "other", "vocals"]
+sample_rate = 44100
+# Waveform model with its own STFT branch, trained on the full band.
+bandwidth_hz = 22050
+# No url: tools/export/htdemucs.py exports the original weights with --accept-license (ADR-0019, ADR-0020).
+sha256 = "bed696fb26f391569894098bd71f59bd12b5d0f0cd34fec2f60aa983a7a96223"
+license = "research-only"
+commercial_use = false
+requires_license_acceptance = true
+license_note = "Demucs code is MIT, but its author allows the pretrained weights for research only (facebookresearch/demucs#327). ONNX export by vsplit's tools/export."
+strengths = "Hybrid transformer model working on waveform and spectrogram; best SDR on MUSDB18 among the models here (Demucs README table, HT-Demucs paper)."
+weaknesses = "Weights for research only, not for commercial use; about 170 MB and slower than the mask models; needs a one-time local export with Python (tools/export)."
+sources = [
+  "https://github.com/facebookresearch/demucs",
+  "https://github.com/facebookresearch/demucs/issues/327",
+  "https://arxiv.org/abs/2211.08553",
+]
+realtime_factor = "unknown"
+memory_mb = "unknown"
+vram_mb = "unknown"
+
+[[models]]
+id = "htdemucs-6s"
+name = "HT-Demucs v4 6-Stems (Meta, htdemucs_6s)"
+stems = ["drums", "bass", "other", "vocals", "guitar", "piano"]
+sample_rate = 44100
+bandwidth_hz = 22050
+# No url: tools/export/htdemucs.py --model htdemucs_6s (ADR-0019, ADR-0020).
+sha256 = "f214e6ae78ee5a66855ba37da9f022bdd55b56972e50bc4328e5474e0514b8df"
+license = "research-only"
+commercial_use = false
+requires_license_acceptance = true
+license_note = "Demucs code is MIT, but its author allows the pretrained weights for research only (facebookresearch/demucs#327). ONNX export by vsplit's tools/export."
+strengths = "Six stems with guitar and piano in one run; same hybrid transformer architecture as htdemucs (Demucs README)."
+weaknesses = "Experimental per the Demucs README: the piano stem shows a lot of bleeding and artifacts. Weights for research only; about 120 MB; needs a one-time local export with Python (tools/export)."
+sources = [
+  "https://github.com/facebookresearch/demucs",
+  "https://github.com/facebookresearch/demucs/issues/327",
+  "https://arxiv.org/abs/2211.08553",
+]
+realtime_factor = "unknown"
+memory_mb = "unknown"
+vram_mb = "unknown"

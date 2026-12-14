@@ -1,0 +1,47 @@
+# cargo-deny config. Allowed licenses follow ADR-0002.
+[graph]
+all-features = true
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "MPL-2.0",
+    # Unicode data license, pulled in by unicode-ident (serde/thiserror derives).
+    "Unicode-3.0",
+]
+confidence-threshold = 0.9
+
+# Build-time only (ort-sys downloads ONNX Runtime with a hash check); not linked into vsplit.
+# Exception approved by the maintainer (2026-12-12), like webpki-root-certs below.
+[[licenses.exceptions]]
+crate = "hmac-sha256"
+allow = ["ISC"]
+
+# Build-time only (system-deps of the Linux WebView in the UI crate); Apache-2.0 plus a
+# permission-widening exception.
+[[licenses.exceptions]]
+crate = "target-lexicon"
+allow = ["Apache-2.0 WITH LLVM-exception"]
+
+[[licenses.exceptions]]
+crate = "webpki-root-certs"
+allow = ["CDLA-Permissive-2.0"]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+yanked = "deny"
